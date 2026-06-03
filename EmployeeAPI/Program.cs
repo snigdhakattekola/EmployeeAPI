@@ -9,6 +9,8 @@ using Microsoft.OpenApi.Models;
 
 Env.Load();
 var builder = WebApplication.CreateBuilder(args);
+var mongoUri = Environment.GetEnvironmentVariable("MONGODB_URI");
+var dbName = Environment.GetEnvironmentVariable("DATABASE_NAME");
 var jwtKey =
     Environment.GetEnvironmentVariable("JWT_SECRET_KEY");
 
@@ -54,9 +56,9 @@ builder.Services.AddSwaggerGen(options =>
 var connectionString =
     builder.Configuration["MongoDb:ConnectionString"];
 
-var mongoClient = new MongoClient(connectionString);
+var mongoClient = new MongoClient(mongoUri);
 
-var database = mongoClient.GetDatabase("EmployeeDB");
+var database = mongoClient.GetDatabase(dbName);
 
 builder.Services.AddSingleton<IMongoDatabase>(database);
 
